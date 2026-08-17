@@ -20,7 +20,21 @@ router.post("/", (req, res) => {
   //  2. Se faltar titulo OU mensagem, responda 400.
   //  3. Crie { id: proximoId++, titulo, mensagem }, adicione em `avisos`
   //     e responda 201 com o aviso criado.
-  res.status(501).json({ erro: "não implementado" });
+  const {titulo, mensagem}= req.body
+
+  if(!titulo || !mensagem){
+    res.status(400).json({erro: "Titulo e mensagem são obrigatorios"})
+  }
+
+  const aviso = {
+    id: proximoId++,
+    titulo,
+    mensagem
+  }
+
+  avisos.push(aviso)
+
+  res.status(201).json(aviso);
 });
 
 module.exports = router;
