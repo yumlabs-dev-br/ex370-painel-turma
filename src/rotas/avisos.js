@@ -10,7 +10,7 @@ let proximoId = 1;
 // GET /avisos — lista todos os avisos.
 router.get("/", (req, res) => {
   // TODO (Tarefa A): responda com status 200 e o array `avisos`.
-  res.status(501).json({ erro: "não implementado" });
+  res.status(200).json(avisos);
 });
 
 // POST /avisos — cria um aviso { titulo, mensagem }.
@@ -23,7 +23,7 @@ router.post("/", (req, res) => {
   const {titulo, mensagem}= req.body
 
   if(!titulo || !mensagem){
-    res.status(400).json({erro: "Titulo e mensagem são obrigatorios"})
+    return res.status(400).json({erro: "Titulo e mensagem são obrigatorios"})
   }
 
   const aviso = {
