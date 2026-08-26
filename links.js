@@ -1,26 +1,33 @@
 const express = require("express");
 
 const router = express.Router();
-
-// ─── Tarefa B — Links úteis ───────────────────────────────────────────────────
-// Armazenamento EM MEMÓRIA (não use banco de dados neste trabalho).
 const links = [];
 let proximoId = 1;
 
-// GET /links — lista todos os links.
+// GET/links lista todos os links
 router.get("/", (req, res) => {
-  // TODO (Tarefa B): responda com status 200 e o array `links`.
-  res.status(501).json({ erro: "não implementado" });
+  res.status(200).json(links);
 });
 
-// POST /links — cria um link { titulo, url } (ambos TEXTO/string).
+// POST/links cria um link { titulo, url } (ambos TEXTO/string)
 router.post("/", (req, res) => {
-  // TODO (Tarefa B):
-  //  1. Leia titulo (texto) e url (texto) de req.body.
-  //  2. Se faltar titulo OU url, responda 400.
-  //  3. Crie { id: proximoId++, titulo, url }, adicione em `links`
-  //     e responda 201 com o link criado.
-  res.status(501).json({ erro: "não implementado" });
+  const { titulo, url } = req.body;
+
+  //valida se ambos os campos de texto foram enviados
+  if (!titulo || !url) {
+    return res.status(400).json({ erro: "Título e URL são obrigatórios" });
+  }
+
+  //cria o novo link com ID sequencial
+  const novoLink = {
+    id: proximoId++,
+    titulo,
+    url
+  };
+
+  //salva no array e responde com o objeto e status 201
+  links.push(novoLink);
+  res.status(201).json(novoLink);
 });
 
 module.exports = router;
